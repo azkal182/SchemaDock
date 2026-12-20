@@ -4,3 +4,8 @@ version = "0.1.0"
 edition = "2024"
 publish = false
 license = "MIT"
+
+[dependencies]
+gpui = "=0.3.0"
+gpui_platform = "=0.3.0"
+tokio = { version = "=1.54.2", features = ["rt-multi-thread", "time", "sync"] }

@@ -2,7 +2,7 @@
 
 *Your databases, one workspace.*
 
-Fondasi awal klien database desktop local-first. Crate desktop saat ini hanya menampilkan pesan di terminal; GPUI dan PostgreSQL belum diimplementasikan.
+Fondasi awal klien database desktop local-first. Crate desktop saat ini menjalankan spike jendela GPUI dan runtime Tokio; PostgreSQL belum diimplementasikan.
 
 Instal Rust melalui rustup. Toolchain dan komponen tercantum di `rust-toolchain.toml`. Dari direktori repo, jalankan:
 
