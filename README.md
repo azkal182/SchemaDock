@@ -13,4 +13,4 @@ cargo test --locked --workspace
 cargo run --locked -p schemadock-desktop
 ```
 
-Windows adalah platform prioritas. Platform lain dan CI belum diverifikasi. Rencana dan status pekerjaan ada di `docs/BACKLOG.md`.
+Windows adalah platform prioritas; CI Windows telah lulus. Platform lain belum diverifikasi. Rencana dan status pekerjaan ada di `docs/BACKLOG.md`.
