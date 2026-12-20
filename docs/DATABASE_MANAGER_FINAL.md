@@ -1,4 +1,6 @@
-# Database Manager — Dokumen Arsitektur dan Rencana MVP
+# SchemaDock — Dokumen Arsitektur dan Rencana MVP
+
+*Your databases, one workspace.*
 
 **Status:** acuan final perencanaan; keputusan yang membutuhkan spike tetap harus divalidasi.  
 **Platform:** Windows, macOS, Linux · **Stack:** Rust + GPUI · **Database pertama:** PostgreSQL · **Model:** local-first

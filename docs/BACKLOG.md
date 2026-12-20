@@ -4,7 +4,7 @@ Acuan produk dan kriteria MVP: [dokumen final](DATABASE_MANAGER_FINAL.md). Ini a
 
 | ID | Pekerjaan dan hasil yang dapat ditinjau | Kriteria penerimaan | Status | Bukti / hambatan |
 | --- | --- | --- | --- | --- |
-| S0 | Fondasi repo minimum: workspace Rust, crate awal, toolchain, lisensi MIT, dan CI dasar | Struktur sesuai kebutuhan spike; pemeriksaan dasar yang tersedia berjalan; batasan platform dicatat | Belum dimulai | — |
+| S0 | Fondasi repo minimum: workspace Rust, crate awal, toolchain, lisensi MIT, dan CI dasar | Struktur sesuai kebutuhan spike; pemeriksaan dasar yang tersedia berjalan; batasan platform dicatat | Terblokir | Windows: fmt, clippy, dan test (0 test) lulus dengan toolchain terpin 1.100.1; run lulus. Workflow CI tersedia, tetapi belum dibuktikan berjalan pada layanan CI. Remote origin tersedia; push memerlukan instruksi pengguna. macOS dan Linux belum diuji. |
 | S1 | Spike GPUI dan runtime: jendela Windows responsif selama operasi async, termasuk shutdown | Catat versi, perangkat dan hasil; buktikan respons UI serta cleanup atau catat kegagalan | Belum dimulai | — |
 | S2 | Spike grid/editor dan PostgreSQL: hasil bertahap, query panjang, cancel dan tutup tab | Ukur skenario dan gate pada bagian 9 dokumen final; catat go/no-go dan keterbatasan, termasuk tipe dan TLS yang belum terbukti | Belum dimulai | — |
 | S3 | Walking skeleton: konfigurasi sementara → koneksi PostgreSQL → satu query → hasil di UI | Alur melalui lapisan yang relevan; hasil dan error terlihat; cancel dan cleanup dasar diverifikasi dengan PostgreSQL terisolasi | Belum dimulai | — |

@@ -1,26 +1,27 @@
 # Handoff proyek
 
-Catatan operasional terbaru untuk sesi berikutnya. [Backlog](BACKLOG.md) adalah sumber status task; [dokumen final](DATABASE_MANAGER_FINAL.md) adalah acuan produk dan arsitektur. Periksa kondisi file dan Git sebelum mengambil keputusan karena catatan ini dapat tertinggal.
+[Backlog](BACKLOG.md) adalah sumber status task; [dokumen final](DATABASE_MANAGER_FINAL.md) adalah acuan produk dan arsitektur. Periksa Git dan kondisi aktual sebelum melanjutkan.
 
 ## Kondisi saat ini
 
-- Proyek masih pada tahap perencanaan dan persiapan workflow agent. Belum ada workspace Rust, kode aplikasi, CI, atau berkas lisensi MIT.
-- Dokumen final, backlog, `AGENTS.md`, dan enam skill teknis sudah dibuat. Skill tersedia di `.agents/skills/` dan telah lolos validasi format `quick_validate.py`.
-- Windows adalah prioritas; PostgreSQL 14, 15, dan 16 adalah target matriks pengujian. UI direncanakan mendukung bahasa Indonesia dan Inggris, dengan lisensi MIT.
-- SQLite direncanakan untuk metadata lokal; password opsional disimpan di keychain OS. Implementasi dan perilakunya belum diuji.
+- Nama aplikasi adalah SchemaDock, dengan tagline “Your databases, one workspace.”; package desktop bernama `schemadock-desktop`.
+- S0 menghasilkan workspace Rust, crate desktop minimal, toolchain terpin 1.100.1, Cargo.lock, lisensi MIT dan workflow CI Windows. Crate hanya mencetak pesan; belum ada GPUI atau koneksi PostgreSQL.
+- Windows prioritas; PostgreSQL 14, 15, 16 target pengujian. SQLite dan keychain masih rencana, belum diimplementasikan.
+- Sebelum perubahan S0, branch `master` bersih dan memiliki commit `9f08000`; catatan sebelumnya yang menyebut belum ada commit sudah kedaluwarsa.
 
 ## Task aktif dan hambatan
 
-- Tidak ada slice implementasi yang sedang berjalan. S0–S9 di backlog masih **Belum dimulai**.
-- Pada pemeriksaan saat catatan ini dibuat, repo belum memiliki commit dan berkas proyek masih untracked. Periksa ulang `git status` pada sesi berikutnya; jangan mengasumsikan kondisi Git tidak berubah.
+- S0 terblokir pada pembuktian workflow CI di layanan CI. Rustup awalnya ditolak akses temp dalam sandbox; toolchain terpin berhasil dipasang di luar sandbox dengan izin pengguna, dan pemeriksaan kemudian lulus tanpa override.
+- Workflow CI disiapkan untuk Windows tetapi belum dijalankan pada layanan CI. macOS dan Linux belum diuji. S1–S9 belum dimulai.
 
 ## Verifikasi terakhir
 
-- Enam skill lolos validator format `quick_validate.py`. Ini bukan pengujian perilaku agent.
-- Belum ada build, pengujian Rust, integrasi PostgreSQL, atau spike GPUI yang dapat dijalankan karena implementasi belum dibuat.
+- Setelah penggantian nama, `cargo fmt --all -- --check`, `cargo clippy --locked --workspace --all-targets --offline -- -D warnings`, `cargo test --locked --workspace --offline`, dan `cargo run --locked --offline -p schemadock-desktop` lulus. Test menjalankan 0 test; output run menampilkan nama dan tagline baru.
+- Pada Windows dengan toolchain terpin 1.100.1, `cargo fmt --all -- --check`, `cargo clippy --locked --workspace --all-targets --offline -- -D warnings`, dan `cargo test --locked --workspace --offline` lulus; test menjalankan 0 test. `cargo +stable run --locked --offline -p database-manager-desktop` lulus pada versi yang sama.
+- Belum ada pengujian GPUI, integrasi PostgreSQL, atau CI jarak jauh.
 
 ## Langkah berikutnya
 
-1. Ikuti prioritas pengguna terbaru. Jika diminta mulai mengembangkan, pecah S0 menjadi pekerjaan fondasi yang dapat ditinjau, lalu lanjutkan urutan spike dan vertical slice di backlog.
-2. Tambahkan berkas lisensi MIT sebagai bagian S0; tentukan pemegang hak cipta berdasarkan informasi yang tersedia atau minta informasi jika diperlukan.
-3. Jangan membuat commit, push, atau rilis tanpa instruksi pengguna yang sesuai.
+1. Verifikasi workflow saat layanan CI tersedia; remote origin sudah dikonfigurasi dan push memerlukan instruksi pengguna.
+2. Lanjutkan S1 sesuai prioritas pengguna.
+3. Jangan commit, push, atau rilis tanpa instruksi pengguna.
